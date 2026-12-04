@@ -86,23 +86,24 @@ Robert Boyle & Edme Mariotte\\
 %%%%% zones
 \begin{scope}[every path/.style={fill=red,opacity=0.6}]
 %%% sinus
-\fill[rotate around={20:(0.1,2.4)}] (0.1,2.4) circle (2pt and 1pt);
-\fill[rotate around={-20:(0.5,2.4)}] (0.5,2.4) circle (2pt and 1pt);
+\fill<2>[rotate around={20:(0.1,2.4)}] (0.1,2.4) circle (2pt and 1pt);
+\fill<2>[rotate around={-20:(0.5,2.4)}] (0.5,2.4) circle (2pt and 1pt);
 %%% oreilles
-\fill (-0.12,2.1) circle (1pt and 3pt);
-\fill (0.7,2.1) circle (1pt and 3pt);
+\fill<2> (-0.12,2.1) circle (1pt and 3pt);
+\fill<2> (0.7,2.1) circle (1pt and 3pt);
 %%% masque
-\fill[opacity=0.3,rounded corners=1pt] (-0.05,2) -- ++(0,0.35) -- ++(0.7,-0.01) -- ++(0,-0.32)  -- ++(-0.2,0) -- ++(-0.1,0.2) -- ++(-0.1,0) -- ++(-0.1,-0.2) -- cycle;
+\fill<2>[opacity=0.3,rounded corners=1pt] (-0.05,2) -- ++(0,0.35) -- ++(0.7,-0.01) -- ++(0,-0.32)  -- ++(-0.2,0) -- ++(-0.1,0.2) -- ++(-0.1,0) -- ++(-0.1,-0.2) -- cycle;
 %%% dents
-\fill (0.31,1.8) circle (3pt and 1pt);
+\fill<2> (0.31,1.8) circle (3pt and 1pt);
 %%% poumons
-\fill (0.1,1.25) circle (3pt and 5pt);
-\fill (0.5,1.25) circle (3pt and 5pt);
+\fill<2> (0.1,1.25) circle (3pt and 5pt);
+\fill<2> (0.5,1.25) circle (3pt and 5pt);
 %%% ventre
-\fill (0.3,0.6) circle (5pt);
+\fill<2> (0.3,0.6) circle (5pt);
 \end{scope}
 
 \def\xx{-2.5}
+\begin{scope}[visible on=<2>]
 %%% Masque
 \draw[stealth-] (\xx,0.44)node[left]{Masque} -- ++(1,0)  -- (0.1,2.1);
 %%% Ventre
@@ -118,15 +119,17 @@ Robert Boyle & Edme Mariotte\\
 %%% Poumons
 \draw[stealth-] (\xx,-1.52)node[left]{Poumons} -- ++(1,0) -- (0.1,1.25);
 \draw (0.5,1.25) -- ([xshift=1cm]\xx,-1.52) -- (\xx,-1.52);
+\end{scope}
 %%%
-\node [right,font=\tiny,yshift=2pt] at (1.3,0) {%
+\node [right,font=\small,yshift=2pt] at (1.3,0) {%
   \begin{minipage}{95pt}
     \begin{exampleblock}{Concernent}
-      Les cavités souples comme rigides, il existe toujours une limite
-      à laquelle les tissus se déchirent.
-
-      Il faut donc éviter l'écrasement à la descente et l'éclatement à
-      la remontée.
+      Cavités souples et rigides: limite de déchirement des tissus\\[\baselineskip]
+      \textcolor{red}{ÉVITER}
+      \begin{itemize}
+        \item écrasement à la descente
+        \item éclatement à la remontée
+      \end{itemize}
     \end{exampleblock}
   \end{minipage}
 };
@@ -195,7 +198,7 @@ que les conduits soient dégagés.
 \begin{tikzpicture}[baseline=(current bounding box.center),every node/.style={fill opacity=0.7,text opacity=1}]
   \node[draw=none,white,fill=red,
     font=\bf\Large,text width=\textwidth,align=center,
-    right=20pt,rounded corners=10pt] at (0,0) {On ne prend pas de médicament pour se dégager les sinus et pouvoir descendre~! On va se retrouver bloqué au fond~!};
+    right=20pt,rounded corners=10pt] at (0,0) {On ne prend pas de médicament pour se dégager les sinus et pouvoir descendre~! On va se retrouver bloqué(e) au fond~!};
 \end{tikzpicture}
 };
 \end{tikzpicture}%
@@ -228,7 +231,7 @@ The ET can be considered a continuous organ with the middle
 ear and mastoid cells. The tube is usually divided into three
 sections when described anatomically: cartilaginous, osseous
 and junctional, where the two main parts overlap. Particularly
-in adults, \emph<2>{the ET can assume a gently curving, inverted ‘S'
+in adults, \textit<2>{the ET can assume a gently curving, inverted ‘S'
 shape}, although \textbf<2>{there is a range} from \textbf<2>{almost straight} to \textbf<2>{acutely
 curved} [10].\\\smallskip
 \rule{4cm}{0.1pt}
