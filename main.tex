@@ -5,8 +5,8 @@
 \usepackage[french]{babel}
 \usepackage[autolanguage]{numprint}
 \usepackage[version=4]{mhchem}
-\usepackage{graphicx,booktabs,array,datetime,pdfpages,tikz,amsmath,booktabs,array,colortbl,twemojis}
-\usetikzlibrary{decorations.pathmorphing,matrix,fit,arrows.meta,shapes.geometric,shapes.symbols,shapes.misc,fadings,positioning,intersections,calc}
+\usepackage{graphicx,booktabs,array,datetime,pdfpages,tikz,amsmath,booktabs,array,colortbl,twemojis,ulem}
+\usetikzlibrary{decorations.pathmorphing,decorations.text,matrix,fit,arrows.meta,shapes.geometric,shapes.symbols,shapes.misc,fadings,positioning,intersections,calc,backgrounds}
 \usepackage{desat}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -32,8 +32,8 @@
 \zsection{Réglementation}
 %\input{reglementation/main}
 
-\section{Matériel}
-\input{materiel/main}
+\zsection{Matériel}
+%\input{materiel/main}
 
 \zsection{Pression}
 %\input{baro/main}
@@ -42,9 +42,10 @@
 %\input{diss/main}
 
 \zsection{Autres accidents}
+%\input{misc_acc/main}
 
-\zsection{Tables \& ordinateurs}
-%\input{table_ordi/main}
+\section{Tables \& ordinateurs}
+\input{table_ordi/main}
 
 \zsection{Autonomie}
 

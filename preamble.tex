@@ -177,12 +177,11 @@ piston/.style={darkgray,line width=2mm},
 pistonaxis/.style={piston,line width=1mm},
 pistonthinaxis/.style={piston,line width=0.7mm}
 }
-\tikzfading[name=fade down,
-top color=transparent!0,
-bottom color=transparent!100]
-\tikzfading[name=fade right,
-left color=transparent!0,
-right color=transparent!100]
+\tikzfading[name=fade out,outer color=transparent!100, inner color=transparent!0]
+\tikzfading[name=fade full up,top color=transparent!100, bottom color=transparent!0]
+\tikzfading[name=fade up,top color=transparent!80, bottom color=transparent!0]
+\tikzfading[name=fade down, top color=transparent!0, bottom color=transparent!100]
+\tikzfading[name=fade right, left color=transparent!0, right color=transparent!100]
 \colorlet{eau}{cyan!80!blue}
 \colorlet{rhp}{cyan!70}
 \colorlet{rpi}{cyan!20}
@@ -190,5 +189,17 @@ right color=transparent!100]
 \colorlet{joint}{green!60!black}
 \pgfdeclarelayer{background}
 \pgfsetlayers{background,main}
+%%%
+\newlength{\mydef@length}
+\newcommand{\mydefinition}[3]{%
+\setlength{\mydef@length}{\textwidth-12pt}
+\parshape=2
+0pt \textwidth
+12pt \mydef@length
+\textit{\underline{#1~:}} {\rmfamily #2}
+
+\hspace{12pt}\parbox{\textwidth-12pt}{#3}%
+\par\vspace{5pt minus 15pt}%
+}
 
 \makeatother

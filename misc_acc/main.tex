@@ -1,0 +1,396 @@
+\subsection{Narcose}
+
+\begin{frame}{Narcose à l'azote}
+\begin{itemize}
+\item Causé par un excès d'azote dans le système nerveux.
+\item Même conséquences que l'alcool, totalement réversible, il suffit de
+  remonter à des profondeurs OK.
+\item On ne peut pas y échapper $\Rightarrow$ savoir l'anticiper, le
+  reconnaître et agir en conséquence.
+\end{itemize}
+\end{frame}%
+
+\begin{frame}{L'ivresse des profondeurs}
+\begin{columns}
+\begin{column}{0.56\textwidth}
+\begin{tikzpicture}
+\fill[draw=none,path fading=fade up, fill=cyan!60] decorate[decoration=snake, segment length=8mm]{(0,0) -- (5,0)} -- ++(0,-5) -- (0,-5) -- cycle;
+\draw[dashed] (0,-2) -- ++(5,0) node[right]{\numprint[m]{30}};
+\draw<2->[dashed] (0,-3) -- ++(5,0) node[right]{\numprint[m]{40}};
+\draw<3->[dashed] (0,-4) -- ++(5,0) node[right]{\numprint[m]{60}};
+\node<1-> at (2.5,-1.5) {\twemoji{grin}};
+\node<2-> at (2,-2.5)   {\twemoji{dizzy_face}};
+\node<3-> at (3,-3.5)   {\twemoji{face_with_spiral_eyes}};
+\begin{scope}
+\clip<3> (0,-3) rectangle (5,-4);
+\fill<3->[draw=none,path fading=fade full up,fill=red] (0,-3) rectangle (5,-5);
+\end{scope}
+\node<4>[font=\Large,red] at (2.5,-4.5) {\texttwemoji{biohazard}};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{itemize}[<+->]
+\item peut démarrer dès \numprint[m]{30}; 
+\item à \numprint[m]{40}, il faut se poser des questions! 
+\item Au delà, la question est \og Comment gérez-vous la narcose?\fg.
+\item L'azote est toxique à partir de \numprint[m]{60}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Une p'tite pression?}
+\begin{block}<only@1>{Le reconnaître}
+\begin{itemize}
+\item Ralentissement,
+\item difficultés à lire le manomètre,
+\item dialogue intérieur qui augmente,
+\item euphorie, angoisse, \dots
+\end{itemize}
+\end{block}%
+\begin{block}<only@2>{Facteurs favorisant}
+Très variable par personne.
+\begin{itemize}
+\item État de fatigue,
+\item état de stress,
+\item froid,
+\item \dots
+\end{itemize}
+\end{block}%
+\begin{exampleblock}<only@3>{Prévenir}
+\begin{minipage}[t]{0.45\textwidth}
+Sur la saison.
+\begin{itemize}
+\item Habituation progressive à la profondeur,
+\item respecter les limites de profondeur.
+\end{itemize}
+\end{minipage}\hspace{15pt}
+\begin{minipage}[t]{0.45\textwidth}
+À la plongée.
+\begin{itemize}
+\item Descente lente ($<\numprint[m\cdot min^{-1}]{30}$),
+\item tête en haut.
+\end{itemize}
+\end{minipage}
+\end{exampleblock}%
+\begin{exampleblock}<only@4>{Guérir}
+\begin{itemize}
+\item Se signaler,
+\item remonter de quelques mètres,
+\item terminer la plongée si sévère.
+\end{itemize}
+\end{exampleblock}%
+\end{frame}
+
+\subsection{Essouflement}
+
+\begin{frame}{Je ventile mal}
+\centering
+Provoqué par l'$\underbrace{\text{hypercapnie}}_{\text{excès de \ce{CO2}}}$, risque d'auto-alimentation:\\
+\begin{tikzpicture}[every node/.append style={rounded corners=2pt,fill=cyan!50,align=center},every path/.style={-stealth,thick,shorten >=2pt, shorten <=2pt}]
+\useasboundingbox (-5,2.5) rectangle (5,-3);
+\fill<6>[red,path fading=fade out] (0,0) circle (3.5 and 2.5);
+%
+\node[visible on=<2->] (start) at (90:2)  {Je m'essoufle};
+\node[visible on=<3->] (vent)  at (0:3)   {Réflexe ventilatoire};
+\node[visible on=<4->] (insp)  at (-90:2) {Force sur inspiration,\\faible expiration};
+\node[visible on=<5->] (aug)   at (180:3) {Taux \ce{CO2} augmente};
+%
+\draw[visible on=<3->] (start) to[out=0,   in=90]  (vent);
+\draw[visible on=<4->] (vent)  to[out=-90, in=0]   (insp);
+\draw[visible on=<5->] (insp)  to[out=180, in=-90] (aug);
+\draw[visible on=<6>]  (aug)   to[out=90,  in=180] (start);
+%
+\node<6>[fill=white,inner sep=0pt] at (0,0) {\includegraphics[width=1cm]{essouflement}};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Un essouflement sous l'eau}
+\only<-4>{%
+Typiquement provoqué par un effort trop intense, 
+\uncover<2->{or la densité de l'air augmente avec la profondeur,}
+\uncover<3->{donc l'effort respiratoire augmente avec la profondeur.}
+
+\Warning<visible@4>{}{Si on peut récupérer d'un essoufflement à \numprint[m]{20},
+c'est impossible à \numprint[m]{40}~!}}
+\only<5>{De plus, l'impression de manquer d'air, d'asphyxie est
+aussi intense qu'en apnée!}
+\end{frame}
+
+\begin{frame}{Achtung!}
+\begin{tikzpicture}[/tikz/ampersand replacement=\&,
+  fi/.style={align=left,text width=5cm},
+  sec/.style={white,fill=red,rounded corners=3pt,font=\bf,text width=4cm,align=center}]
+\matrix[column sep=5mm,row sep=2mm] (m)
+{
+  \node[fi]                 (a) {Effet};                   \& \node[sec] {Risque}; \\
+  \node[fi,visible on=<2->] (b) {Ventilation forte};       \& \node[sec,visible on=<3->] {Panne d'air}; \\
+  \node[fi,visible on=<4->]     {Augmentation \ce{N2}};    \& \node[sec,visible on=<5->] {ADD}; \\
+  \node[fi,visible on=<6->]     {Impression manque d'air}; \& \node[sec,visible on=<7>] {Panique}; \\
+};
+\coordinate (start) at ($(a.south west)!0.5!(b.north west)$);
+\coordinate (end) at (start -| m.east);
+\draw (start) -- (end);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Prévention/réaction}
+\begin{exampleblock}<only@-3>{Prévention}%
+\uncover<1>{%
+{\only<2->{\scriptsize}
+Éviter les efforts:
+\begin{itemize}
+\item ne pas plonger si on est trop fatigué(e);
+\item après un repas trop copieux;
+\item démarrer la plongée reposé: si capelé en surface, on prend le
+  temps de récupérer;
+\item démarrer la plongée contre-courant pour revenir avec le courant.
+\end{itemize}}}
+
+\uncover<2>{%
+{\only<1,3>{\scriptsize}Si un essoufflement démarre:
+\begin{itemize}
+\item stopper tout effort, se calmer;
+\item demander de l'assistance.
+\end{itemize}}}
+
+\uncover<3>{%
+\only<-2>{\scriptsize}Si en profondeur ($>\numprint[m]{35}$),
+\begin{itemize}
+\item remonter de quelques mètres.
+\end{itemize}}
+\end{exampleblock}%
+\begin{alertblock}<only@4->{\large Dans tous les cas}
+\Large Vérifier sa consommation, attention à la 
+panne d'air!
+\end{alertblock}
+%
+\only<4->{%
+\centering
+\visible<5>{%
+\medskip
+\begin{tabular}{l>{\bf\color{red}}c}\toprule
+                 & \mdseries\color{black}Temps pour vider une bouteille \emph{pleine} (\npunitcommand{min})\\\midrule
+surface          & \numprint{30} (\numprint[bar\cdot min^{-1}]{6.5})\\
+\numprint[m]{10} & \numprint{15} (\numprint[bar\cdot min^{-1}]{13})\\
+\numprint[m]{20} & \numprint{10} (\numprint[bar\cdot min^{-1}]{20})\\
+\numprint[m]{40} & \numprint{6}\textcolor{white}{0} (\numprint[bar\cdot min^{-1}]{33})\\\bottomrule
+\end{tabular}}}
+\end{frame}
+
+\subsection{Froid}
+
+\def\bel#1{\text{\small\textcolor{blue}{#1}}}
+\begin{frame}{La contrainte thermique}
+\begin{tabbing}
+Nous sommes des animaux \=\only<1>{à sang chaud}\only<2->{\sout{à sang chaud}}.\\
+\>\visible<2->{%
+\raggedleft%
+\only<2-3>{\fantombox[l]{endothermes}}%
+\visible<4->{$\underbrace{\text{endothermes}}_{\begin{array}{c}\bel{produit}\\\bel{sa chaleur}\end{array}}$}
+\only<2>{\fantombox[l]{homéothermes}}%
+\visible<3->{$\underbrace{\text{homéothermes}}_{\begin{array}{c}\bel{température}\\\bel{constante}\end{array}}$}.
+}
+\end{tabbing}
+\begin{block}<5>{Conséquence}
+Nous dépensons beaucoup d'énergie sous forme de chaleur pour maintenir notre
+température.
+\end{block}
+\end{frame}
+
+\begin{frame}{Les pertes}
+\only<-3>{Fondamentalement deux procédés:
+\begin{itemize}
+\item par rayonnement;\visible<2->{\quad\tikz[baseline=(a.base)]\draw[blue,stealth-](0,0) -- ++(1cm,0)node[right,font=\small](a){Négligeable};}
+\item par contact.\visible<3>{\quad\tikz[baseline=(a.base)]\draw[red,stealth-](0,0) -- ++(1cm,0)node[right,font=\small](a){Combinaison \& co};}
+\end{itemize}}%
+\only<4>{%
+\begin{columns}
+\begin{column}{0.3\textwidth}
+\begin{center}
+\warningSign
+\end{center}
+Les pertes de chaleur sont \numprint{25} fois plus importantes dans l'eau que
+dans l'air.
+\end{column}
+\begin{column}{0.3\textwidth}
+\centering\includegraphics{combi_humide}
+\end{column}
+\begin{column}{0.3\textwidth}
+\tikz\shade[ball color=cyan] (0,0) circle (3pt);   Circulation\\
+\tikz\shade[ball color=red] (0,0) circle (3pt);    Conduction\\
+\tikz\shade[ball color=yellow] (0,0) circle (3pt); Respiration
+\end{column}
+\end{columns}
+}%
+\end{frame}
+
+\begin{frame}{Les effets de l'hypothermie}
+\centering
+\begin{tikzpicture}[froid/.style={align=right,text width=6cm,font=\small}]
+\useasboundingbox (-6.5,0) rectangle (1,-6);
+\shade[top color=red,bottom color=blue] (0,0) rectangle (1,-6);
+%
+\node<2->[left,froid] at (-0.5,-2) {Engourdissements, chair de poule, frissons, tremblements, crampes, diurèse\up{*}, perte d'attention, augmentation du rythme respiratoire};
+\node<3->[left,froid] at (-0.5,-4) {Sang vers organes internes, ralentissement cardiaque, rigidité musculaire};
+\node<4->[above left,froid,text width=3.5cm] at (-0.5,-6) {Coma, arrêt cardiaque \& respiratoire, mort}; 
+\draw<5>[red,dashed,ultra thick] (-6.5,-3) -- ++(7,0);
+\node<5>[font=\Large\bf,red,fill=white,fill opacity=0.8,text opacity=1,inner sep=0pt] at (-2,-3) {Sur le bateau~!};
+\node[below] at (0.5,0) {\twemoji{smiling face with sunglasses}};
+\node at (0.5,-3) {\twemoji{grimacing face}};
+\node[above] at (0.5,-6) {\twemoji{snowman without snow}};
+\node<2->[below left,font=\footnotesize] at (-6.5,-6) {*. Pipiiii~!};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Et leur conséquences}
+\only<-7>{%
+\begin{tikzpicture}[/tikz/ampersand replacement=\&,
+  fi/.style={align=left,text width=5cm},
+  sec/.style={white,fill=red,rounded corners=3pt,font=\bf,text width=4cm,align=center}]
+\matrix[column sep=5mm,row sep=2mm] (m)
+{ 
+\node[fi](a){Effet};                                                                              \& \node[sec](c){Conséquences}; \\[4mm]
+\node[fi,visible on=<2->](b){Engourdissements, chair de poule, frissons, tremblements, crampes.}; \& \node[sec,visible on=<3->](d){Réactions moins performantes.};\\
+\node[fi,visible on=<4->]   {Perte d'attention, diurèse\footnote{Aaaaaaaah~!}.};                  \& \node[sec,visible on=<5->]{Décisions moins performantes.};\\
+\node[fi,visible on=<6->]   {Augmentation du rythme respiratoire.};                               \& \node[sec,visible on=<7>]{Augmentation de la saturation en \ce{N2} et concentration en \ce{CO2}.};\\
+};
+\coordinate (start) at ($(a.south west)!0.5!(b.north west)$);
+\coordinate (end) at (start -| m.east);
+\draw (start) -- (end);
+\end{tikzpicture}
+}
+
+\Warning<only@8>{Le bilan}{Augmentation des risques d'essouflements, d'ADD,
+de panne d'air, et tout autre risque lié à de mauvais
+réflexes et décisions.}
+\end{frame}
+
+\begin{frame}{Prévention, protection, récupération}
+\begin{tikzpicture}[x=4mm,y=3mm,overlay,remember picture,plong/.style={above,inner sep=0pt}]
+\coordinate (start) at ([xshift=0.5\paperwidth-48mm,yshift=2cm]current page.west);
+\fill[cyan,path fading=fade full up] (start) -- ++(1,0) -- ++(1,-20) -- ++(8,0) -- ++(2,5) -- ++(6,0) -- ++(1,13) -- ++(3,0) -- ++(1,2) -- ++(1,0) -- cycle;
+\draw (start) -- ++(1,0) -- ++(1,-20) -- ++(8,0) -- ++(2,5) -- ++(6,0) -- ++(1,13) -- ++(3,0) -- ++(1,2) -- ++(1,0);
+\node<1>[plong] at ($(start)+(0.5,0)$) {\twemoji{mermaid}};
+\node<2>[plong] at ($(start)+(12,-15)$) {\twemoji{mermaid}};
+\node<3>[plong] at ($(start)+(23.5,0)$) {\twemoji{mermaid}};
+\end{tikzpicture}%
+\hspace{16mm}%
+\begin{minipage}{6cm}
+\begin{exampleblock}<only@1>{Avant la plongée}
+Ne pas déjà avoir froid, avoir de bonnes réserves (a.k.a. avoir bien mangé)
+\end{exampleblock}%
+\begin{exampleblock}<only@2>{Pendant la plongée}
+Protection adaptée: combi, cagoule, gants, chaussons, \dots
+\end{exampleblock}%
+\begin{exampleblock}<only@3>{Après la plongée}
+Se réchauffer: vêtements secs, boisson chaudes, \dots
+\end{exampleblock}%
+\end{minipage}
+\end{frame}
+
+\begin{frame}{Prévention, protection, récupération}
+
+\Warning{}{Pas d'alcool: cela dilate les vaisseaux sanguins $\Rightarrow$
+sensation de chaleur mais pertes plus grandes.}
+
+\Warning<2>{}{Température (et donc pertes de chaleur) ne sont pas uniforme sous
+l'eau (profondeur, courants)}
+\end{frame}
+
+\subsection{Le reste}
+\begin{frame}{Déshydratation}
+\only<1>{\mydefinition{Diurèse}{Production d'urine}{En plongée, apparaît lorsque le sang
+est renvoyé en trop grand volume vers les organes internes. Pour réguler le
+flux, le métabolisme envoie le surplus de liquide à la vessie.}}
+\begin{itemize}[<only@2>]
+\item Diurèse d'immersion: dans l'eau, quasi apesanteur, redirection flux sanguin
+\item Diurèse du froid: réflexe du corps, contracte vaisseaux sanguins périphériques
+\end{itemize}
+\begin{alertblock}<only@3>{Risques}
+Augmente les risques d'ADD.
+\end{alertblock}
+\begin{exampleblock}<only@3>{Prévention}
+Être bien hydraté!
+
+Boire de l'\Emph{EAU} par gorgées.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Noyade}
+\only<1>{Arrêt respiratoire par inondation des voies aériennes pouvant entraîner un
+arrêt cardiaque et la mort.}
+%
+\begin{block}<only@2-5>{Réaction rapide!}
+Un noyé secouru dans les première minutes a \numprint[\%]{95} de chances de s'en sortir:
+\begin{enumerate}[<+(2)->]
+\item sortie de l'eau rapide, 
+\item avec signe de détresse,
+\item sur le bateau, procédures de secours.
+\end{enumerate}
+\end{block}
+\begin{exampleblock}<only@6>{La prévention}
+\begin{itemize}
+\item Ne pas présumer de ses capacités (panique et remontée incontrôlée),
+\item une bonne \emph{aquacité} et une bonne \emph{technique} par un
+  entraînement régulier,
+\item matériel en bon état (tuba, combinaison, détendeur, \dots),
+\item<alert@6> ne jamais plonger seul.
+\end{itemize}
+\end{exampleblock}
+\begin{block}<only@7>{Remarque}
+La noyade est typiquement la conclusion d'un accident ou
+d'une suite d'incidents.
+\end{block}
+\end{frame}
+
+\begin{frame}{\OE dème pulmonaire d'immersion (O.P.I.)}
+\begin{block}<only@-4>{Le principe}
+\begin{enumerate}[<+->]
+\item Le sang des jambes et de l'abdomen est redistribué aux poumons;
+\item augmente la pression dans les vaisseaux sanguins des poumons;
+\item une fuite de plasma dans les espaces respiratoires. 
+\end{enumerate}
+\uncover<4>{Ce n'est ni un barotraumatisme, ni un ADD.}
+\end{block}
+\begin{block}<only@5>{Facteurs/comportement favorisant}
+\begin{itemize}
+\item Eau froide;
+\item antécédents d'hypertension artérielle;
+\item autres maladies cardiovasculaires.
+\end{itemize}
+Les plongeurs remontent souvent trop rapidement et deviennent essoufflés. 
+\end{block}
+\begin{block}<only@6>{Conséquences}
+\begin{itemize}
+\item Toux avec des crachats moussants ou sanguinolents (hémoptysie);
+\item faible taux d'oxygène dans le sang.
+\end{itemize}
+\end{block}
+\begin{block}<only@6>{Réaction}
+\begin{itemize}
+\item mise sous oxygène;
+\item appel des secours.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Foramen ovale perméable (F.O.P.)}
+Mauvaise fermeture de la  paroi entre les ventricules 
+(présent chez 25 à 30 \%  de la population)
+(passe souvent inaperçu)
+Possible passage de bulles du cœur droit: vers filtres des poumons, au cœur gauche autres organes (accès direct aux carotides)
+Risque plus important de faire un ADD (susceptibilité plus grande)
+Éviter toute hyperpression du thorax tant que la désaturation n'est pas complète
+\end{frame}
+
+\begin{frame}{Environnement} % son, ouïe, bateau, courant, houle, vagues, faune & flore
+\includegraphics[width=\textwidth]{vision}
+\end{frame}
+
+\begin{frame}{Un savoir important}
+\begin{block}{}
+Un accident est [quasi] toujours le résultat d'une
+succession d'erreurs!
+\end{block}
+\end{frame}

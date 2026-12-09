@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage[top=0pt,left=0pt,bottom=0pt,right=0pt,paperwidth=12.1cm,paperheight=7.5cm]{geometry}
+\usepackage[french]{babel}
+\usepackage[autolanguage]{numprint}
+\usepackage{figchild}
+\usetikzlibrary{decorations.pathmorphing,fadings,intersections,calc}
+\input{figspreamble}
+\pagestyle{empty}
+\tikzfading[name=fade up,top color=transparent!80, bottom color=transparent!0]
+\tikzfading[name=fade left,left color=transparent!80, right color=transparent!0]
+\pgfdeclarelayer{background}%
+\pgfdeclarelayer{backbackground}%
+\pgfsetlayers{backbackground,background,main}%
+\begin{document}
+\centering
+\begin{tikzpicture}[y=-5pt]
+\fill[draw=none,path fading=fade up, fill=cyan!60] decorate[decoration=snake, segment length=8mm]{(0,0) -- (12,0)} -- ++(0,42) -| cycle;
+\begin{scope}[opacity=0.8,transparency group,every path/.style={}]
+\clip (3,1)     to[out=200, in=90]
+      (2.75,5)  to[out=220, in=90]
+      (2.25,10) to[out=230, in=90]
+      (1.75,17) to[out=270, in=90]
+      (1.25,37) to[out=270, in=90]
+      (1.2,42)  --
+      (0.8,42)  --
+      (0.75,17) to[out=90,in=-90]
+      (0.5,1)   -- cycle;
+\shade[left color=violet, right color=blue]   (0.5,0) rectangle (1.01,42);
+\shade[left color=blue,   right color=green]  (1,0) rectangle (1.51,42);
+\shade[left color=green,  right color=yellow] (1.5,0) rectangle (2.01,42);
+\shade[left color=yellow, right color=orange] (2,0) rectangle (2.51,42);
+\shade[left color=orange, right color=red]    (2.5,0) rectangle (3,42);
+\end{scope}
+\node[right,font=\small] at (3,3)     {rouge: \numprint[m]{5}};
+\node[right,font=\small] at (2.5,8)   {orange: \numprint[m]{10}};
+\node[right,font=\small] at (2,13)    {jaune et violet: \numprint{15}/\numprint[m]{20}};
+\node[right,font=\small] at (1.75,25) {vert: \numprint[m]{35}};
+%
+\begin{scope}[x=1cm,y=1cm,yshift=-2cm,every node/.append style={inner sep=0pt}]
+\node (first) at (7,0) {\fcSeahorse[thin,scale=0.2]};
+\begin{pgfonlayer}{background}
+\node[right] (second) at (first) {\fcSeahorse[scale=0.23,opacity=0.3]};
+\node[right] (third) at (second) {\fcSeahorse[scale=0.25,opacity=0.3]};
+\end{pgfonlayer}
+\node[right] (last) at (third) {\fcSeahorse[scale=0.275]};
+\node[right] (diver) at ([yshift=-10pt]last.base east) {\includegraphics[height=3cm]{remontee}};
+\node[below left,font=\scriptsize] at (diver.south east) {brgfx (Magnific)};
+\path[draw=none,name path=upper] ($(first.north)!-1.1cm!(last.north)$) -- ($(last.north)!-1.1cm!(first.north)$);
+\path[draw=none,name path=lower] ($(first.south)!-1.1cm!(last.south)$) -- ($(last.south)!-1.1cm!(first.south)$) node[pos=0.5,below=5pt,font=\small]{\numprint[\%]{30}};
+\path[draw=none,name path=bound] ([xshift=10pt,yshift=-1cm]last.east) -- ++(0,2);
+\begin{pgfonlayer}{backbackground}
+\fill[path fading=fade left,cyan!60, draw=none,
+  name intersections={of=upper and lower,by={before}},
+  name intersections={of=upper and bound, by={rightup}},
+  name intersections={of=lower and bound, by={rightlow}}] (before) -- (rightup) -- (rightlow) -- cycle;
+\end{pgfonlayer}
+\end{scope}
+\end{tikzpicture}
+\end{document}

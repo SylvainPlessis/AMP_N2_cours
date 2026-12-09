@@ -1,0 +1,487 @@
+\subsection{Les tables MN90}
+
+\input{common/table}
+
+\subsection{Les ordinateurs}
+
+\begin{frame}{Un ordinateur de plongée}
+\begin{block}{Hypothèses}
+\begin{itemize}
+\item Peut toujours calculer \Emph{MAIS} pas plus de deux plongées par
+  \numprint{24}~heures;
+\item vitesse de remontée $\sim\numprint[m\cdot min^{-1}]{10}$, \numprint[m\cdot min^{-1}]{6}
+  entre les paliers.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Le profil de plongée}
+\definecolor{beige}{HTML}{CC9C77}%
+\begin{tikzpicture}[x=2.2mm,y=-1mm,/tikz/ampersand replacement=\&]
+\coordinate (upl) at (77mm-\textwidth,-1);
+\useasboundingbox (upl) rectangle (35,40);
+%%% légende
+\matrix[matrix anchor=north east, column 1/.style={anchor=east},column 2/.style={anchor=west, align=left, font=\small}] (leg) at (1,0){
+\draw[thick,beige] (0,0) -- ++(-2.5,0);                          \& \node                  {Profil réel}; \\
+\draw[visible on=<3->,thick,green!60!black] (0,0) -- ++(-2.5,0); \& \node[visible on=<3->] {Profil ordinateur}; \\
+\draw[visible on=<4>,very thick, blue] (0,0) -- ++(-2.5,0);      \& \node[visible on=<4>]  {Profil carré};\\
+};
+%% courbes
+\draw<4>[very thick,blue] (1,0) -- (1,40) -- (26,40) -- (28,3) --  (33,3) -- (34,0) -- (35,0);
+\draw[thick,beige, rounded corners=5pt,name path=profil] (1,0) -- (3,40) -- (10,37) -- (11,27) -- (13,25)  -- (17,21) -- (20,20) -- (26,18) -- (28,3) -- (29,0);
+\path[name path=markme] \foreach \p [remember=\p as \lastp (initially 1)] in {2,...,29}{
+  (\lastp,0) |- (\p,40) } (29,0) -- (29,40);
+\begin{pgfonlayer}{background}
+\shade[top color=white,bottom color=cyan] (1,0) rectangle (35,40);
+\fill<3->[green!60!black!30,opacity=0.6,name intersections={of=profil and markme}] \foreach \p [remember=\p as \lastp (initially 1)] in {2,...,28}{ (\lastp,0) rectangle (intersection-\p) };
+\end{pgfonlayer}
+\fill<2>[green!60!black,name intersections={of=profil and markme}] \foreach \p in {1,...,29}{
+  (intersection-\p) circle(1pt)
+};
+\draw<3->[green!60!black,name intersections={of=profil and markme}] \foreach \p [remember=\p as \lastp (initially 1)] in {2,...,29}{
+  (\lastp,0) |- (intersection-\p)};
+\draw<3->[thick,green!60!black,name intersections={of=profil and markme}] \foreach \p [remember=\p as \lastp (initially 1)] in {2,...,29}{
+  (intersection-\lastp) |- (intersection-\p)};
+\end{tikzpicture}
+\begin{itemize}[<+(1)->]
+\item Échantillonnage de la pression ($\sim\numprint[s]{1}$);
+\item[$\Rightarrow$] profil proche du réel,
+\item[$\Rightarrow$] état de saturation plus pertinent.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Procédures}{Remontée rapide}
+
+\mydefinition{Vitesse de remontée trop rapide}{cas d'une remontée dépassant une
+vitesse de \numprint[m\cdot min^{-1}]{15}, entre \numprint[m]{30} et la
+surface, sur un trajet vertical d'au moins \numprint[m]{10}.}{}\vspace{-10pt}
+\begin{block}{Réimmersion possible en moins de \numprint[min]{3}:}
+\begin{enumerate}
+\item replonger à mi-profondeur;
+\item palier de \numprint[min]{5} à mi-profondeur;
+\item au moins paliers de
+  \begin{itemize}
+    \item \numprint[min]{1} à \numprint[m]{6} et
+    \item \numprint[min]{5} à \numprint[m]{3}.
+  \end{itemize}
+\end{enumerate}
+\end{block}
+\begin{alertblock}{Sinon}
+Déclenchement des secours!
+Mise sous oxygène et évacuation.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Palier interrompu}
+\begin{block}{Réimmersion possible en moins de \numprint[min]{3}:}
+suivre les indications de l'ordinateur et rajouter \numprint[min]{3}
+à \numprint[m]{3}.
+\end{block}
+\begin{alertblock}{Si réimmersion impossible}
+\begin{itemize}
+\item \emph{en cas de signe d'un possible accident} OU \emph{si la durée des paliers non-réalisés est supérieure à \numprint[min]{3}}:
+
+déclenchement des secours
+\item la durée des paliers non-réalisés ne dépasse pas \numprint[min]{3}:
+
+le plongeur est mis en observation pendant \numprint[h]{3} avec une
+interdiction de plonger pendant \numprint[h]{24} après sa sortie de l’eau
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Dans tous les cas}
+\begin{alertblock}{}
+\warning{Au moindre signe pouvant évoquer un accident, le déclenchement des secours s’impose.}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Affichage}
+\centering
+\includegraphics<1>[width=10cm]{ordinateur-de-plongee}\\
+source image: \chref{https://differentdive.com/ordinateur-de-plongee/}{differentdive.com}
+\end{frame}
+
+\begin{frame}{Un ordinateur de plongée}{Savoir le lire}
+\only<-7>{%
+\begin{tikzpicture}[/tikz/ampersand replacement=\&]
+\matrix[row 2/.style={anchor=base}] (m) {
+\node (suunto) {\includegraphics[width=0.3\textwidth]{suunto}}; \& 
+\node (puck)   {\includegraphics[width=0.3\textwidth]{MaresPuck4}}; \&
+\node (quad)   {\includegraphics[width=0.3\textwidth]{Mares-Quad-2}}; \\
+\node {Suunto}; \&
+\node {Mares Puck 4}; \&
+\node {Mares Quad 2}; \\
+};
+\draw<2-4>[thick,green,cover on=<3->] ([yshift=17pt]suunto) circle(7mm and 3mm);
+\draw<2-4>[thick,green,cover on=<3->] ([yshift=18pt,xshift=-1pt]puck) circle(4mm and 3mm);
+\draw<2-4>[thick,green,cover on=<3->] ([yshift=12pt,xshift=-14pt]quad) circle(5mm and 3mm);
+\draw<3-4>[thick,violet,cover on=<4>] ([xshift=15pt,yshift=-3pt]suunto) circle(15pt and 12pt);
+\draw<3-4>[thick,violet,cover on=<4>] ([yshift=-5pt,xshift=3pt]puck) circle(13pt and 6pt);
+\draw<3-4>[thick,violet,cover on=<4>] ([xshift=-12pt,yshift=-10pt]quad) circle(15pt and 6pt);
+\draw<4>[thick,orange] ([xshift=-13pt,yshift=-3pt]suunto) circle(10pt and 13pt);
+\draw<4>[thick,orange] ([xshift=6pt,yshift=8pt]puck) circle(8pt);
+\draw<4>[thick,orange] ([xshift=-5pt]quad) circle(20pt and 8pt);
+\node<-4>[visible on=<2->,green!60!black,below right] (p) at (m.north west) {Profondeur};
+\node<-4>[visible on=<4>,base left,orange!80!black] (t) at (p.base -| m.east) {Temps avant palier/paliers};
+\coordinate<-4> (tmp) at ($(p.east)!0.5!(t.west)$);
+\node<-4>[visible on=<3->,anchor=base,violet] (tp) at (p.base -| tmp) {Temps de plongée};
+\node<4>[orange!80!black,below] at (t.south) {DTR};
+\draw<4>[thick,orange] ([xshift=20pt]quad) circle(6pt and 7pt);
+\node<5>[below] at (m.north) {Température de l'eau};
+\draw<5>[thick,cyan] ([xshift=20pt,yshift=10pt]quad) circle(6pt);
+\draw<5>[thick,cyan] ([xshift=16pt,yshift=18pt]puck) circle(6pt);
+\node<6>[below] at (m.north) {\% \ce{O2} (Nitrox)};
+\draw<6>[thick,cyan] ([xshift=18pt,yshift=-10pt]quad) circle(9pt and 6pt);
+\draw<6>[thick,cyan] ([xshift=19pt,yshift=-1pt]puck) circle(6pt);
+\node<7>[below] at (m.north) {Pression restante, consommation (si sonde)};
+\draw<7>[thick,cyan] ([yshift=-20pt]suunto) circle(7mm and 3mm);
+\end{tikzpicture}}%
+\only<8>{Mais aussi}
+\begin{itemize}[<only@8>]
+\item Vitesse de remontée (chiffre ou symbole / alerte)
+\item Boussole (sur certains ordinateurs)
+\item \dots
+\end{itemize}
+\only<9>{En surface (exemples):}
+\begin{itemize}[<only@9->]
+\item niveau de charge des piles;
+\item paramètres choisis ou par défaut (altitude, salinité, coefficent de sécurité, \dots);
+\item carnet des plongées effectuées;
+\item après une plongée: azote résiduel, no fly, intervalle surface, \dots;
+\item planification: pour prévoir une plongée successive.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Le paramétrage}
+\centering
+\begin{tikzpicture}[input/.style={draw=green!60!black,rounded corners=3pt,thick,fill=green!60!black!10},
+par/.style={draw=cyan,rounded corners=3pt,thick,fill=cyan!10},
+nu/.style={draw=red,rounded corners=3pt,thick,fill=red!10},
+resultat/.style={draw,thick,font=\tt},
+inpar/.style={fill=cyan!10,rounded corners=3pt,thick,draw=green!60!black},
+shrink inner sep/.code={
+ \pgfkeysgetvalue{/pgf/inner xsep}{\currentinnerxsep}
+ \pgfkeysgetvalue{/pgf/inner ysep}{\currentinnerysep}
+ \pgfkeyssetvalue{/pgf/inner xsep}{\currentinnerxsep - 0.5\pgflinewidth}
+ \pgfkeyssetvalue{/pgf/inner ysep}{\currentinnerysep - 0.5\pgflinewidth}
+}]
+\useasboundingbox (3.5,3.5) rectangle (-3.5,-3.5);
+\node[resultat,align=center,fill=white] (sat) at (0,0) {Saturation, paliers\\Profondeur\\Vitesse de remontée};%\\Profondeur};
+
+%
+\node<2->[input] (time) at (50:3.5) {Temps};
+\node<2->[input] (pres) at (80:3.5) {Pression};
+\node<2->[thick,shading=axis, top color=green!60!black!10, bottom color=cyan!10, outer sep=0pt,fading transform={rotate=-70},
+  rounded corners=3pt,shrink inner sep] (alt) at (110:3.5)  {Altitude};
+%
+\node<3->[par] (mg)   at (160:3.5) {Mélange gazeux (air, nitrox, \dots)};
+\node<3->[par] (sal)  at (180:3.5) {Salinité de l'eau};
+\node<3->[par] (dens) at (200:3.5) {Densité de l'eau};
+\node<3->[par,align=center] (durc) at (220:3.5) {Durcir\\GF};
+%
+\node<4->[nu,align=center] (fat) at (-50:3.5)  {État du moment\\\small(fatigue, stress, \dots)};
+\node<4->[nu,align=center] (etat) at (-24:3.5) {État général\\\small(âge, hygiène de vie, \dots)};
+\node<4->[nu] (temp)  at (-6:3.5) {Température};
+\node<4->[nu] (conso) at (5:3.5) {Consommation};
+\node<4->[nu] (prof)  at (16:3.5) {Profil};
+\node<5->[inner sep=1pt,draw=red!70,double,fit=(prof) (conso) (temp),rounded corners=4pt] (aff) {};
+\node<5->[above=2.5pt,rounded corners=3pt,fill=white,fill opacity=0.4,text opacity=1,align=center, inner sep=0pt] at (aff.north) {Affichage possible\\$\emptyset$ calcul};
+%%
+\draw<2->[shorten >=2pt, shorten <=2pt, green!60!black,stealth-] (alt.-30) |- ++(3mm,-3mm) -| (pres.220);
+\draw<3->[shorten >=2pt, shorten <=2pt, cyan,-stealth] (sal) -- ( sal |- dens.north);
+\draw<6>[red,double,very thick,-stealth] (-65:1.5) to[out=180,in=0] (durc);
+
+\begin{pgfonlayer}{background}
+\clip (-7,-5) rectangle (6,3.83);
+\begin{scope}[visible on=<2->]
+\clip (0,0) -- (35:5) arc(35:110:5) -- (0,0);
+\fill[path fading=fade out, green!60!black] (0,0) circle (5cm);
+\end{scope}
+\begin{scope}[visible on=<3->]
+\clip (0,0) -- (110:5) arc(110:235:5) -- (0,0);
+\fill[path fading=fade out, cyan] (0,0) circle (5cm);
+\end{scope}
+\begin{scope}[visible on=<4->]
+\clip(0,0) -- (-80:5) arc(-80:25:5) -- (0,0);
+\fill[path fading=fade out, red] (0,0) circle (5cm);
+\end{scope}
+\fill[white] (sat.north east) rectangle (sat.south west);
+%
+\path<3->[decorate, decoration={text along path, text={|\Large\bf\color{white}|Mesures}}]  (100:2) arc (100:45:2);
+\path<4->[decorate, decoration={text along path, text={|\Large\bf\color{white}|Param{\`e}tres}}]  (130:3) arc (130:200:3);
+%
+\foreach \n/\col in {time/green!60!black,pres/green!60!black}
+  \draw<2->[-stealth,double=\col, shorten <=-3pt] (\n) -- (sat);
+
+\coordinate<3-> (ov) at ([shift={(5pt,-5pt)}]dens.south east);
+\draw<3->[-stealth,double=cyan, shorten <=-3pt] (durc) |- (ov) -- (ov |- sat.south);
+\draw<3->[-stealth,double=cyan, shorten <=-3pt] (mg.-30) |- (sat.168);
+\draw<3->[-stealth,double=cyan, shorten <=-3pt] (sal.-30) |- (sat.192);
+\draw<3->[-stealth,double=cyan, shorten <=-3pt] (sal.-30 |- dens.north) |- (sat.196);
+\draw<2->[line width=1.4pt,shorten <=2pt] (sat.110) -- (alt.-70);
+\draw<2->[line width=0.3pt,cyan,shorten <=1pt] ([shift={(200:0.15pt)}]sat.110) -- ([shift={(200:0.15pt)}]alt.-70);
+\draw<2->[line width=0.3pt,green!60!black,shorten <=1pt] ([shift={(200:-0.15pt)}]sat.110) -- ([shift={(200:-0.15pt)}]alt.-70);
+\draw<2->[-stealth,double,draw opacity=0] (alt) -- (sat);
+
+\shade<2->[rectangle,thick,rounded corners=3pt+\pgflinewidth,top color=green!60!black,bottom color=cyan, shading angle=-70] 
+  ($(alt.north east)+(\pgflinewidth,\pgflinewidth)$) rectangle ($(alt.south west)+(-\pgflinewidth,-\pgflinewidth)$);
+\begin{scope}[every node/.append style={font=\Large\bf}]
+\node<2>[green!60!black] at (0:3.5) {Mesures};
+\node<3>[cyan] at (0:3.5) {Paramètres};
+\end{scope}
+\end{pgfonlayer}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Read The Fucking Manual}
+\begin{alertblock}{RTFM}%
+\warning{Savoir quels paramètres sont pris en compte}
+\smallskip
+
+\warning{Certaines situations à risque ne provoquent pas d'alarme
+ou message d'erreur~! Pas d'adaptation en cas d'anomalie ou risque~!}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Les paliers}
+\centering
+\includegraphics<2>[width=\textwidth]{courbe_sans_palier}%
+\only<1,3,8->{%
+\begin{columns}
+\begin{column}{0.4\textwidth}
+\only<1>{Temps avant palier:
+\begin{itemize}
+\item \textbf{NO DECO} ou similaire;
+\item Temps en minute avant palier obligatoire;
+\item \textbf{SAFE STOP}: palier de principe, \numprint[min]{3} à
+\numprint[m]{3}, $\emptyset$ conséquence si non respecté.
+\end{itemize}
+
+\medskip
+
+$\Rightarrow$ courbe sans palier}%
+\only<3->{Palier \emph{suivant}
+\only<8->{\tiny}
+\begin{itemize}
+\item \textbf{DECO} ($X\,\unit{min}$ à $Y\,\unit{m}$, ici \numprint[min]{2} à \numprint[m]{6})
+\item \textbf{DTR}\\(\textsl{\emph{D}urée \emph{T}otale de \emph{R}emontée}, ici \textsl{\emph{T}otal \emph{T}ime to \emph{S}urface}, \numprint[min]{12})
+\end{itemize}
+\only<8->{\vspace{12pt}\normalsize%
+$\text{DTR} = \text{remontée} + \text{palier}$
+\begin{itemize}[<+(7)->]
+\item \numprint[m]{35.7}, remontée à \numprint[m\cdot min^{-1}]{10}\\
+  $\Rightarrow$ \numprint[min]{4} de remontée 
+\item \numprint[min]{6} à \numprint[m]{3}
+\end{itemize}
+}}%
+\end{column}
+\begin{column}{0.6\textwidth}
+\begin{tikzpicture}
+\node<1>[inner sep=0pt] (pic) at (0,0) {\includegraphics[width=0.8\textwidth,viewport=100 150 700 900,clip]{MaresPuck4}};
+\node<3->[inner sep=0pt] (pic) at (0,0) {\includegraphics[width=\textwidth,viewport=100 150 1000 950,clip]{Mares-Quad-2}};
+\draw<1>[very thick,green!60!black] ([shift={(10pt,23pt)}]pic) circle (15pt);
+\draw<3->[very thick,green!60!black] ([xshift=19pt]pic) circle (15pt);
+\draw<3->[very thick,green!60!black] ([xshift=-35pt]pic) circle (15pt);
+\draw<3->[very thick,green!60!black] ([xshift=-15pt,yshift=7pt]pic.center) -- ++(12pt,0);
+\draw<3->[very thick,green!60!black] ([xshift=38pt,yshift=-15pt]pic.center) rectangle ++(23pt,30pt);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+}
+\only<4-7>{%
+\begin{tikzpicture}[y=8mm]
+\useasboundingbox (0,-1) rectangle (10,7);
+\fill[cyan!60,path fading=fade up] (0,0) -- (1,0) -- (2,5) -- (5,5) -- (6,6) -- (9,6) -- (10,7) -- (0,7) -- cycle;
+\draw[dashed] (0,0) -- (1,0) node {\twemoji{mermaid}};
+\draw (1,0) -- (2,5) -- (5,5) -- (6,6) -- (9,6) -- (10,7);
+\draw<5->[very thick,green!60!black] (1,0) -- (2,5) (5,5) -- (6,6) (9,6) -- (10,7);
+\draw<6->[very thick,blue] (2,5) -- (5,5) (6,6) -- (9,6);
+\node<5->[green!60!black,anchor=south west] (rem) at (0,6) {Remontée};
+\node<6->[blue,below right] at (rem.south west) {Paliers};
+\draw<5->[gray,dashed] (1,0) -- (1,-1) (2,5) -- (2,-0.2) (5,5) -- (5,-0.2) (6,6) -- (6,-0.2) (9,6) -- (9,-0.2) (10,7) -- (10,-1);
+\draw<5->[green!60!black,stealth-stealth] (1,0) -- (2,0);
+\draw<5->[green!60!black,stealth-stealth] (5,0) -- (6,0);
+\draw<5->[green!60!black,stealth-stealth] (9,0) -- (10,0);
+\draw<6->[blue,stealth-stealth] (2,1) -- (5,1);
+\draw<6->[blue,stealth-stealth] (6,1) -- (9,1);
+\draw<7>[red,stealth-stealth] (1,-0.9) -- (10,-0.9) node[above,pos=0.5] {DTR};
+\end{tikzpicture}
+}
+\end{frame}
+
+\begin{frame}{Différents ordinateurs, différents paliers}
+\begin{itemize}
+\item Différents algorithmes;
+\item différents paramétrages;
+\item différents niveaux d'azote résiduel.
+\end{itemize}
+
+\begin{block}<2->{Donc}
+les paliers ne sont pas
+nécessairement les mêmes.
+\end{block}
+
+\begin{alertblock}<3->{Si différent}
+\begin{itemize}
+\item on démarre au palier le plus profond;
+\item on reste le temps maximum à chaque palier.
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{La vitesse de remontée}
+\begin{itemize}
+\item Affichée en temps réel (pas de temps $\sim\numprint[s]{1}$);
+\item vitesse \numprint[m\cdot min^{-1}]{10} ($\numprint[m\cdot min^{-1}]{8} \le v \le \numprint[m\cdot min^{-1}]{12}$);
+\item alarmes visuelles et/ou sonores si trop rapides.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ordinateur en rade!}
+
+\begin{alertblock}<only@1>{Tout d'abord}
+\warning{fin de plongée}
+\end{alertblock}
+\only<2>{%
+Plongée simple:
+\begin{itemize}
+\item profondeur et temps connus $\Rightarrow$ remonter à la vitesse des petites bulles, calculer aux tables;
+\item sinon, ordinateur le plus pénalisant de la palanquée, palier de principe à \numprint[m]{3}.
+\end{itemize}
+}%
+\only<3-4>{%
+Plongée successive:
+\begin{itemize}
+\item sans palier, remonter aux bulles, \numprint{3} à \only<3>{\numprint[min]{5}}\only<4>{\emph{\numprint[min]{5}}} entre \numprint{6} et \only<3>{\numprint[m]{3}}\only<4>{\emph{\numprint[m]{3}}};
+\item sinon:
+  \begin{itemize}
+    \item souviens des paliers $\Rightarrow$ paliers majorés de \numprint[min]{5};
+    \item sinon, on vide la bouteille entre \numprint{6} et \numprint[m]{3} puis surface.
+  \end{itemize}
+\end{itemize}
+}%
+\begin{alertblock}<only@5>{Et enfin}
+\warning{Ne plus plonger pendant 24 heures}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{\textit{In fine}}
+\centering
+Choisir son ordi\dots
+
+\bigskip
+
+\begin{tabular}{p{0.45\textwidth}p{0.45\textwidth}}\toprule
+Des plus & Des moins \\\midrule
+Beaucoup d'infos & Trop d'infos\dots \\
+Paramétrable et adaptable & Compliqué d'utilisation \\
+Profil réel & Certains profils dangereux non gérés! \\
+Pratique, facile, pas d'erreur de calcul & Peut tomber en panne! \\\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Read The Fucking Manual}
+\begin{columns}[c]
+\begin{column}{0.45\textwidth}
+\begin{itemize}[<+->]
+\item Profondeur, température, temps, \dots
+\item Paliers
+\item Vitesse de remontée
+\item Date \& heure
+\item Planification
+\item Mélange gaz
+\item Durcir
+\item Log
+\end{itemize}
+\end{column}
+\begin{column}{0.55\textwidth}
+\raggedleft
+\includegraphics[width=\textwidth]{manual}\\[-10pt]
+\scriptsize pch.vector (Magnific)
+\end{column}
+\end{columns}
+\end{frame}
+
+\subsection{Facteur de gradient}
+
+\begin{frame}{Un peu de contexte}{Rappel}
+\begin{tikzpicture}[ampersand replacement=\&]
+\matrix at (0,0) {
+\node[align=right] (comp) {Air respiré\\[1cm]Compartiment};
+\& 
+\node<-2>{\includegraphics[height=5cm]{desat_air}};
+\node<3>{\includegraphics[height=5cm]{desat_liq}};
+\& 
+\draw<2->[double,-stealth] (0,0) -- (1.5,0) node[pos=0.5,above,font=\small]{Spontané}; 
+\&
+\node<2>{\includegraphics[height=5cm]{desat_eq_big}};
+\node<3>{\includegraphics[height=5cm]{desat_eq}};
+\\
+\&
+\node<-2> {sous-saturé}; 
+\node<3> {sur-saturé}; 
+\& \& \node<2-> {saturé}; \\
+};
+\node[blue!60,below=1cm] (mod) at (comp.south) {Modélisation};
+\draw[blue!60,-stealth,shorten <=2pt, shorten >=2pt] (mod) -- (comp);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Un peu de contexte}{Comment lire le graphique}
+\centering
+\begin{tikzpicture}
+\pgfmathparse{1.1696 + 7/0.5578}\let\bul\pgfmathresult
+\pgfmathparse{1.1696 + 1/0.5578}\let\bulh\pgfmathresult
+\begin{axis}[clip=false,
+  axis lines=left, axis on top,
+	ymin=0,
+	xmin=0,
+  xtick={0}, xticklabels={Surface},
+  ytick=\empty,
+  xticklabel style={font=\tiny},
+  xlabel={Profondeur}, ylabel={$P_{\text{compart}}$},
+  xlabel shift=-5pt,
+  domain=0:60, name=desat
+]
+\fill<6>[blue!10] (0,1) -- (60,7) -- (60,1) -- cycle;
+\fill<7>[blue!10] (0,1) -- (60,7) -- (60,\bul) -- (0,\bulh) -- cycle;
+\fill<8>[blue!10] (0,\bulh) -- (60,\bul) -- (desat.north east) -- (desat.north west) -- cycle;
+\addplot[] {1 + x/10};
+\addplot[teal] {1};
+\node[anchor=base west] at (60,7) {$P_\text{ext}$};
+\node[anchor=base west] at (60,1) {$P_\text{atm}$};
+\addplot[violet, name path=Bulh]{1.1696 + (1 + x/10)/0.5578};
+\node[violet,anchor=base west] at (60,\bul) {$P_\text{sursaturation critique}$};
+\only<5>{\addplot[blue,thick] {1 + x/10};}
+\node<9->[inner sep=0pt] (mer) at (50,5) {\texttwemoji{merperson}};
+\path[name path=mermaid] (0,5) -- (60,5);
+\path[name path=sec pal] (0,3.5) -- (60,3.5) -- (60,0) -- (0,0);
+%%
+\path[name intersections={of=Bulh and mermaid, by={pal}}, name path=fpal] (pal) -- ++(0,-5.2);
+\path[name intersections={of=Bulh and sec pal, by={pall}}, name path=spal] (pall) -- ++(0,-3.2);
+\path[name path=sortie] (0,2.5) -- (60,2.5);
+\path[name path=ftime] (40,5) -- (40,0);
+%
+\draw<10->[dashed,name intersections={of=Bulh and mermaid, by={first pal}}, name intersections={of=Bulh and sec pal, by={sec}}] (mer) -- (first pal) |- (sec) |- (0,2.5);
+\draw<11->[green!60!black,-stealth,name intersections={of=sec pal and fpal, by={a,b}}] (a) -- (b) node[below,font=\scriptsize]{Premier palier};
+\draw<12>[green!60!black,dashed,name path=time,name intersections={of=sortie and spal,by={out}}] (out) -- ++(40,0);
+\draw<12>[green!60!black,stealth-stealth,name intersections={of=time and ftime,by={a}},name intersections={of=ftime and mermaid,by={b}}] (a) -- (b) node[right,pos=0.5,font=\scriptsize]{Temps total de palier};
+\end{axis}
+\node<2-5>[inner sep=0pt,anchor=north west] (comp) at (desat.above north west) {\includegraphics[width=2cm]{desat_eq}};
+\node<6>[inner sep=0pt,anchor=north west] (comp) at (desat.above north west) {\includegraphics[width=2cm]{desat_air}};
+\node<7>[inner sep=0pt,anchor=north west] (comp) at (desat.above north west) {\includegraphics[width=2cm]{desat_liq}};
+\node<8>[inner sep=0pt,anchor=north west] (comp) at (desat.above north west) {\includegraphics[width=2cm]{desat_bulle}};
+\draw<3>[blue,thick,-stealth] (0,0) -- (desat.north west);
+\draw<4>[blue,thick,-stealth] (0,0) -- (desat.south east);
+\begin{pgfonlayer}{background}
+\fill<3>[blue!10] (comp.west) rectangle ([yshift=-3pt]comp.south east);
+\fill<4>[blue!10] (comp.west) rectangle (comp.north east);
+\end{pgfonlayer}
+%%
+\end{tikzpicture}
+\end{frame}
+
+\input{common/facteur_gradient}
+%\input{common/facteur_gradient_graphics}
+
