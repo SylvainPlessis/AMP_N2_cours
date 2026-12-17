@@ -13,6 +13,7 @@
 \tikzfading[name=fade down,top color=transparent!80, bottom color=transparent!0]
 \begin{tikzpicture}[y=3mm]
 \fill[draw=none,path fading=fade down,fill=cyan!60] decorate[decoration=snake, segment length=20]{(0,0) -- (3.5,0)} -- ++(0,-23) -- (0,-23) -- cycle;
+\node[scale=3,inner sep=0pt] at (1,0) {\twemoji{lungs}};
 \foreach \y in {0,5,...,20}
 {
   %% volume
@@ -21,7 +22,6 @@
   %% rayon
   \pgfmathparse{(3/4 * \v)^(1/3)}\let\rv\pgfmathresult
   \draw (-2mm,-\y) -- ++(4mm,0) node[pos=0,anchor=east]{\y~m};
-  \node[scale=3,inner sep=0pt] at (1,-\y) {\twemoji{lungs}};
   \fill[path fading=fade inside, ball color=white,semitransparent] (1,-\y) circle (\rv pt);
 }
 \end{tikzpicture}%

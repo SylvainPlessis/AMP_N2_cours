@@ -58,8 +58,9 @@ En plongée on utilise le \emph{bar}: $\numprint[bar]{1}=\numprint[Pa]{100000}$
 
 \begin{frame}{Boyle-Mariotte}
 \only<1>{%
+\[\underbrace{P}_{\text{pression}}\underbrace{V}_{\text{volume}} = \text{constante}\]
+}\only<2>{%
 \begin{minipage}{0.34\textwidth}
-\[PV = \text{cte}\]
 Lorque la pression augmente, le volume diminue \emph{d'autant},
 et inversement.
 \end{minipage}\hfill
@@ -72,9 +73,9 @@ Robert Boyle & Edme Mariotte\\
 \end{tabular}
 \end{minipage}
 }%
-\includegraphics<2->{volumePression}\hfill
-\includegraphics<2>{pression_volume}%
-\includegraphics<3>{volume_pression}%
+\includegraphics<3->{volumePression}\hfill
+\includegraphics<3>{pression_volume}%
+\includegraphics<4>{volume_pression}%
 \end{frame}
 
 \subsection{Prévention des barotraumatismes}
@@ -206,22 +207,55 @@ que les conduits soient dégagés.
 \end{frame}
 
 \begin{frame}{Les oreilles}
-\begin{tikzpicture}[remember picture, overlay, every pin edge/.style={black}]
-\node[yshift=-20pt] at (current page.center) {\includegraphics[height=\frameheight]{oreille_nue}};
-\fill<1> (3.2,-0.2) circle(1pt) node[pin=left:Conduit auditif,inner sep=0pt]{};
-\fill<1> (5.7,0.7)  circle(1pt) node[pin={[pin distance=1.5cm]95:Tympan},inner sep=0pt](tym){};
-\fill<1> (8.6,-0.8) circle(1pt) node[pin={[pin distance=1.2cm]200:Trompe d'Eustache},inner sep=0pt]{};
-\draw<2>[blue,thick,-stealth] (3.2,-0.1) -- ++(20:1);
-\draw<2>[blue,thick,-stealth] (3.2,-0.35) -- ++(20:1) node[pos=0,left,blue]{$P_\text{ext}$};
-\draw<2>[blue,thick,-stealth] (3.2,-0.6) -- ++(20:1);
-\node<2>[draw,thick,ellipse,pin={45:Souvent fermée},rotate=-40] at (8.2,-0.4){\rule{30pt}{0pt}};
-\draw<2>[cyan,-stealth,decorate,decoration={zigzag,segment length=9pt,amplitude=2pt}] (9.1,-1.2) -- ++(135:1.1cm) node[pos=0,below right] {$P_\text{mâchoire}$};
-\draw<3-5>[stealth-,thick,blue] (5.5,0.7) --++(200:1) node[pos=0.3,above,font=\bf]{+};
-\draw<3-4>[-stealth,cyan,decorate,decoration={zigzag,amplitude=1pt,segment length=6pt, post=lineto, post length=2pt}] (7,0.45) --++(170:0.8) node[pos=0.7,above,font=\tiny]{+};
-\draw<5>[-stealth,cyan,thick] (7,0.45) --++(170:0.8) node[pos=0.7,above,font=\bf]{+};
-\node<4>[regular polygon, regular polygon sides=3,white,rounded corners=5pt,above=10pt,inner sep=0pt,font=\large\bf,fill=red,fill opacity=0.7,text opacity=1] at (tym){!};
-\node<4>[starburst,starburst point height=4pt, draw=red,fill=yellow,font=\tiny\bf,inner sep=0pt] at (tym){Aïe};
-\draw<5>[-stealth,cyan,thick]  (9.1,-1.2) -- ++(135:1.1cm) node[pos=0,below right] {Équilibrer} node[pos=0.5,above,font=\bf]{+};
+\centering
+\begin{tikzpicture}[every pin edge/.style={black}]
+\node[inner sep=0pt, cover on=<2->] (pic) at (0,0) {\includegraphics[height=211pt]{oreille_nue}};
+\useasboundingbox (pic.north east) rectangle (pic.south west);
+\coordinate (tym) at ($(pic.center)!0.345!(pic.80)$);
+%
+\fill<2->[violet!40!magenta,rounded corners=4pt,opacity=0.6] ($(pic.center)!0.43!(pic.93)$) -- ($(pic.center)!0.53!(pic.95)$) --
+($(pic.center)!0.6!(pic.90)$) --
+($(pic.center)!0.54!(pic.75)$) --
+($(pic.center)!0.45!(pic.60)$) --
+($(pic.center)!0.35!(pic.40)$) --
+($(pic.center)!0.33!(pic.35)$) --
+($(pic.center)!0.25!(pic.58)$) -- cycle;
+\fill<2->[violet,opacity=0.6]
+($(pic.center)!0.31!(pic.37)$) --
+($(pic.center)!0.34!(pic.37)$) --
+($(pic.center)!0.85!(pic.-8)$) --
+($(pic.center)!0.8!(pic.-10)$) -- cycle;
+\fill<2->[teal,rounded corners=4pt,opacity=0.6] ($(pic.center)!0.43!(pic.93)$) --
+($(pic.center)!0.3!(pic.125)$) --
+($(pic.center)!0.7!(pic.172)$) --
+($(pic.center)!0.6!(pic.190)$) --
+($(pic.center)!0.28!(pic.170)$) --
+($(pic.center)!0.22!(pic.150)$) --
+($(pic.center)!0.24!(pic.120)$) --
+($(pic.center)!0.27!(pic.90)$) --
+($(pic.center)!0.25!(pic.58)$) -- cycle;
+%
+\draw<2->[ultra thick,red] ($(pic.center)!0.43!(pic.93)$) --($(pic.center)!0.25!(pic.58)$);
+%
+\draw<3>[blue,thick,-stealth] ($(pic.center)!0.48!(pic.177)$) -- ++(20:1);
+\draw<3>[blue,thick,-stealth] ($(pic.center)!0.48!(pic.172)$) -- ++(20:1) node[left,pos=0,inner sep=1pt]{$P_\text{ext}$};
+\draw<3>[blue,thick,-stealth] ($(pic.center)!0.48!(pic.167)$) -- ++(20:1);
+%
+\node<3>[draw,thick,ellipse,pin={130:Souvent fermée},rotate=-40] at ($(pic.center)!0.65!(pic.0)$){\rule{30pt}{0pt}};
+\draw<3>[cyan,-stealth,decorate,decoration={zigzag,segment length=9pt,amplitude=2pt}] ($(pic.center)!0.8!(pic.-8)$) -- ++(142.5:1.1cm) node[pos=0,below right] {$P_\text{mâchoire}$};
+%%
+\draw<4-6>[stealth-,thick,blue] ($(pic.center)!0.33!(pic.90)$) --++(200:1) node[pos=0.3,above,font=\bf]{+};
+\draw<4-5>[-stealth,cyan,decorate,decoration={zigzag,amplitude=1pt,segment length=6pt, post=lineto, post length=2pt}] ($(pic.center)!0.3!(pic.40)$) --++(170:0.8) node[pos=0.7,above,font=\tiny]{+};
+\node<5>[regular polygon, regular polygon sides=3,white,rounded corners=5pt,above=10pt,inner sep=0pt,font=\large\bf,fill=red,fill opacity=0.7,text opacity=1] at (tym){!};
+\node<5>[starburst,starburst point height=4pt, draw=red,fill=yellow,font=\tiny\bf,inner sep=0pt] at (tym){Aïe};
+%
+\draw<6>[-stealth,cyan,thick] ($(pic.center)!0.3!(pic.40)$) --++(170:0.8) node[pos=0.7,above,font=\bf]{+};
+\draw<6>[-stealth,cyan,thick] ($(pic.center)!0.8!(pic.-8)$) -- ++(142.5:1.1cm) node[pos=0,below right] {Équilibrer} node[pos=0.5,above,font=\bf]{+};
+%%
+\fill<-2> ($(pic.center)!0.34!(pic.165)$) circle(1pt) node[pin=left:Conduit auditif,inner sep=0pt]{};
+\fill<-2> ($(pic.center)!0.345!(pic.80)$) circle(1pt) node[pin={[pin distance=1.5cm]95:Tympan},inner sep=0pt] at (tym){};
+\fill<-2> ($(pic.center)!0.75!(pic.-5)$)  circle(1pt) node[pin={[pin distance=1.2cm]200:Trompe d'Eustache},inner sep=0pt]{};
+\fill<-2> ($(pic.center)!0.34!(pic.60)$)  circle(1pt) node[pin={[pin distance=1.2cm]-92:Oreille moyenne},inner sep=0pt]{};
 \end{tikzpicture}
 \end{frame}
 
@@ -519,52 +553,115 @@ On respire un volume constant à pression extérieure (principe du détendeur),
 plus la pression augmente, plus on augmente la quantité d'air respiré. 
 \end{block}
 \only<2->{%
-\begin{minipage}{0.5\textwidth}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering
 \begin{block}{}
 \Large Quantité \textit{v/s} volume
 \end{block}
 
-\bigskip\centering
+\bigskip\bigskip
 
-\tikz\fill[ball color=white] circle (5pt) node[right=10pt,align=left,text width=4.85cm, inner xsep=0pt] {Quantité d'air poumon plein en surface};
-\tikz\fill[visible on=<3->, ball color=blue] circle (5pt) node[right=10pt,align=left,text width=4.85cm, inner xsep=0pt] {Quantité d'air à ajouter en profondeur};
-\tikz\fill[visible on=<4>, ball color=cyan]  circle (5pt) node[right=10pt,align=left,text width=4.85cm, inner xsep=0pt] {Volume équivalent surface de la quantité d'air à ajouter en profondeur};
-\end{minipage}\hfill
-\begin{minipage}{0.49\textwidth}
-\includegraphics<2>[height=\frameheight-1pt]{conso_pression_vol}%
-\includegraphics<3>[height=\frameheight-1pt]{conso_pression_vol2}%
-\includegraphics<4>[height=\frameheight-1pt]{conso_pression}%
-\end{minipage}
+Volume des poumons: $\sim\numprint[l]{6}$ fixe\\\medskip
+Quantité d'air dans les poumons: varie avec la pression
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{tikzpicture}[y=3mm]
+\useasboundingbox (-1.25,1.5) rectangle (3.5,-23);
+\fill[draw=none,path fading=fade up,fill=cyan!60] decorate[decoration=snake, segment length=20]{(0,0) -- (3.5,0)} -- ++(0,-23) -- (0,-23) -- cycle;
+\pgfmathparse{4/3 * 3.1415654 * 8 * 8 * 8}\let\vsr\pgfmathresult
+\foreach \i/\rs in {1/8,2/9.1577,3/10.079,4/10.8577,5/11.5380}
+{
+  \pgfmathparse{int(\i+1)}\let\k\pgfmathresult
+  \pgfmathparse{mod((\i-1)*5,25)}\let\y\pgfmathresult
+  \pgfmathparse{int(\y)}\let\yi\pgfmathresult
+  %% volume
+  \pgfmathparse{(1 + \y/10)}\let\f\pgfmathresult
+  \pgfmathparse{( \i < 6 ? 6 : 20 ) * \f)}\let\v\pgfmathresult
+  \pgfmathparse{int(\v)}\let\vi\pgfmathresult
+
+  \draw (-2mm,-\y) -- ++(4mm,0) node[pos=0,anchor=east]{\yi~m};
+  %% poum
+  \node<\k>[scale=3,inner sep=0pt] (poum) at (1,-\y) {\twemoji{lungs}};
+  \node<\k> (vol) at (3,0) {\numprint[l]{\vi}};
+  \fill<\k>[path fading=fade inside, ball color=white,semitransparent] (1,-\y) circle (8pt);
+  \ifnum\i=1
+    \draw<\k>[-stealth,shorten <=2pt,shorten >=2pt] (poum) -- (vol);
+  \else
+    \draw<\k>[-stealth,shorten <=2pt,shorten >=2pt] (poum) -| (vol);
+    \node<\k>[fill=white,rounded corners=2pt,fill opacity=0.6,text opacity=1,inner sep=1pt,text=red] at (3,-\y) {$\times\numprint{\f}$};
+  \fi
+  \fill<\k>[path fading=fade inside, ball color=white,nearly transparent] (vol) circle (\rs pt);
+}
+\end{tikzpicture}%
+\end{column}
+\end{columns}
 }
 \end{frame}
 
-\begin{frame}{Remplir les poumons sous pression}
-\only<-3>{\begin{itemize}
-\item Ventilation, de \numprint[l\cdot min^{-1}]{12} à \numprint[l\cdot min^{-1}]{20};
-\item bouteille \numprint[l]{12} à \numprint[bar]{200};
-\item[$\Rightarrow$] \numprint[l]{2400} en volume équivalent surface (VeS).
+\begin{frame}{Combien de temps\dots}
+\only<2->{\centering}%
+\only<1>{avant la réserve? Et la panne d'air?}%
+\begin{itemize}[<only@1>]
+\item en surface?
+\item à \numprint[m]{20}?
+\item à \numprint[m]{40}?
+\item au palier? (\numprint[bar]{50} à \numprint[m]{3})
 \end{itemize}
-\visible<2->{%
-\def\redme{\only<3>{\color{red}}}
-\small\centering
-\begin{tabular}{l>{\raggedright}p{1.8cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}p{3cm}l}\toprule
-                 & VeS non respirable (\npunitcommand{l}) & Ventilation en VeS (\npunitcommand{l\cdot min^{-1}}) & Temps pour vider la bouteille (\npunitcommand{min})\\\midrule
-surface          & \numprint{12}      & \numprint{12}--\numprint{20}  & \numprint{199}--\redme\numprint{119.4} & \visible<3>{\color{red}$\times\numprint{1}$}\\
-\numprint[m]{10} & \numprint{24}      & \numprint{24}--\numprint{40}  & \numprint{99}--\redme\numprint{59.4}   & \visible<3>{\color{red}$\times\numprint{2}$} \\ % 24 s
-\numprint[m]{20} & \numprint{36}      & \numprint{36}--\numprint{60}  & \numprint{65.7}--\redme\numprint{39.4} & \visible<3>{\color{red}$\times\numprint{3}$} \\ % 42 s
-\numprint[m]{40} & \numprint{60}      & \numprint{60}--\numprint{100} & \numprint{39}--\redme\numprint{23.4}   & \visible<3>{\color{red}$\times\numprint{5}$}\\\bottomrule
-\end{tabular}}}%
-\begin{alertblock}<only@4->{Essoufflement}
-Un essoufflement augmente d'un facteur \numprint{4}
-la vitesse de ventilation!
+\begin{block}<only@2-6>{Hypothèses}
+\begin{itemize}
+\item Ventilation, de \numprint[l\cdot min^{-1}]{12} à \numprint[l\cdot min^{-1}]{20};
+\item bouteille \numprint[l]{12} à \numprint[bar]{200}.
+\end{itemize}
+\end{block}
+\only<2-6>{%
+\uncover<3->{$\Rightarrow$ \numprint[l]{2400} en volume équivalent surface}
+
+\medskip
+
+\only<2>{\arrayrulecolor{lightgray!60}}
+\only<3>{\arrayrulecolor{black}}
+\begin{tabular}{llrl}\toprule
+\onslide<3->{ & Éq. surf. & Panne d'air & Réserve} \\\cmidrule{2-4}
+\onslide<3>{Surface          & \numprint[l\cdot min^{-1}]{20}  & \numprint[min]{120}} & \\
+\onslide<4>{\numprint[m]{20} & \numprint[l\cdot min^{-1}]{60}  & \numprint[min]{40}   & \numprint[min]{30}}\\
+\onslide<5>{\numprint[m]{40} & \numprint[l\cdot min^{-1}]{100} & \numprint[min]{24}   & \numprint[min]{18}}\\\cmidrule{1-2}
+\multicolumn{4}{l}{\onslide<6>{\numprint[l]{12} à \numprint[bar]{50}, \numprint[l]{600}}}\\\cmidrule{2-3}\addlinespace[1pt]
+\onslide<6>{\numprint[m]{3} & \numprint[l\cdot min^{-1}]{26}  & \numprint[min]{23}} \\\bottomrule
+\end{tabular}
+}%
+\only<7->{%
+\begin{tikzpicture}[x=5mm,y=-1.5mm]
+\shade[top color=cyan!5,bottom color=cyan] (0,0) -- (1,40) -- (18,40) -- (19,0);
+\draw (-1,0) -- (0,0) -- (1,40) -- (2,40);
+\draw (0.5,20) -- (2,20)
+      (15,3) -- (18,3) -- (19,0);
+\draw[dashed] (2,20) -- ++(5,0)
+              (2,40) -- ++(5,0)
+              (15,3) -- ++(-3,5);
+\node[above] at (0,0) {\numprint[l]{12} à \numprint[bar]{200}};
+\node[above left] at (0.5,20) {\numprint[m]{20}};
+\node[above left] at (1,40) {\numprint[m]{40}};
+\begin{scope}[every node/.append style={font=\bf,blue}]
+\node<8->[above right] at (0.5,20) {\numprint[min]{30}};
+\node<9->[above right] at (1,40)   {\numprint[min]{18}};
+\node<10>[above left]  at (15,3)   {\numprint[min]{23}};
+\end{scope}
+\end{tikzpicture}
+}%
+\end{frame}
+
+\begin{frame}{Essoufflement}
+\begin{alertblock}{}
+\warning{Un essoufflement augmente d'un facteur \numprint{4}
+la vitesse de ventilation!}
 \end{alertblock}
-\only<4->{\visible<5>{%
+\visible<2>{%
 \medskip\centering
-\begin{tabular}{l>{\bf\color{red}}l}\toprule
-                 & \parbox{3cm}{\mdseries\color{black}Temps pour vider une bouteille \emph{pleine} (\npunitcommand{min})}\\\midrule
-surface          & \numprint{30} (\numprint[bar\cdot min^{-1}]{6.5})\\
-\numprint[m]{10} & \numprint{15} (\numprint[bar\cdot min^{-1}]{13})\\
-\numprint[m]{20} & \numprint{10} (\numprint[bar\cdot min^{-1}]{20})\\
-\numprint[m]{40} & \numprint{6}\textcolor{white}{0} (\numprint[bar\cdot min^{-1}]{33})\\\bottomrule
-\end{tabular}}}
+\begin{tabular}{ll>{\bf\color{red}}r}\toprule
+ & Éq. surf. & \textmd{\color{black} Panne d'air} \\
+Surface          & \numprint[l\cdot min^{-1}]{80}  & \numprint[min]{30} \\
+\numprint[m]{20} & \numprint[l\cdot min^{-1}]{240} & \numprint[min]{10} \\
+\numprint[m]{40} & \numprint[l\cdot min^{-1}]{400} & \numprint[min]{6}  \\\bottomrule
+\end{tabular}}
 \end{frame}
